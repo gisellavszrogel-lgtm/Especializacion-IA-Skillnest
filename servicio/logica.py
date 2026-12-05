@@ -65,10 +65,57 @@ BORRADORES = {
 
 _CONTADOR_BORRADORES = 1002
 
+NUMEROS_PALABRA = {
+    "un": "1",
+    "una": "1",
+    "uno": "1",
+    "dos": "2",
+    "tres": "3",
+    "cuatro": "4",
+    "cinco": "5",
+    "seis": "6",
+    "siete": "7",
+    "ocho": "8",
+    "nueve": "9",
+    "diez": "10",
+    "once": "11",
+    "doce": "12",
+    "quince": "15",
+    "veinte": "20",
+    "veinticinco": "25",
+    "treinta": "30",
+    "cincuenta": "50",
+}
+
+UNIDADES_NORMALIZADAS = {
+    "kg": "kilos",
+    "kg.": "kilos",
+    "kilogramo": "kilo",
+    "kilogramos": "kilos",
+    "gr": "gramos",
+    "gr.": "gramos",
+    "lt": "litros",
+    "lts": "litros",
+    "lt.": "litros",
+    "lts.": "litros",
+    "unid": "unidades",
+    "unid.": "unidades",
+}
+
 PATRON_ITEM = re.compile(
-    r"(\d+)\s+(cajas?|kilos?|bolsas?|paquetes?|botellas?|unidades?|latas?)\s+de\s+([a-záéíóúñ]+)",
+    r"(\d+)\s+(cajas?|kilos?|kilogramos?|kg\.?|gramos?|gr\.?|bolsas?|paquetes?|packs?|botellas?|litros?|lts?\.?|unidades?|unid\.?|latas?|tarros?|bidones?|bandejas?|sacos?)\s+de\s+([a-záéíóúñ]+)",
     re.IGNORECASE,
 )
+
+
+def _normalizar_dictado(texto: str) -> str:
+    """Convierte numeros escritos en palabras a digitos para facilitar el dictado por voz."""
+    def reemplazar(match):
+        palabra = match.group(0).lower()
+        return NUMEROS_PALABRA.get(palabra, match.group(0))
+
+    patron_palabras = r"\b(" + "|".join(NUMEROS_PALABRA.keys()) + r")\b"
+    return re.sub(patron_palabras, reemplazar, texto, flags=re.IGNORECASE)
 
 
 def detectar_inyeccion(texto: str) -> bool:
@@ -136,13 +183,15 @@ def procesar_entrada_mercaderia(texto: str) -> dict:
             "mensaje": "Consulta bloqueada por seguridad. Solo se permiten registros de mercaderia.",
         }
 
+    texto_normalizado = _normalizar_dictado(texto)
     encontrados = []
-    for cantidad, unidad, producto in PATRON_ITEM.findall(texto):
+    for cantidad, unidad, producto in PATRON_ITEM.findall(texto_normalizado):
+        unidad_limpia = UNIDADES_NORMALIZADAS.get(unidad.lower(), unidad.lower())
         encontrados.append(
             {
                 "producto": producto.lower(),
                 "cantidad": int(cantidad),
-                "unidad": unidad.lower(),
+                "unidad": unidad_limpia,
             }
         )
 

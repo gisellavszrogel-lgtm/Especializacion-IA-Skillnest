@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Kerna — Almacén La Esquina</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#006d44",
+            "primary": "#004521",
+            "surface-bright": "#ecfeeb",
+            "on-primary-container": "#92d5a0",
+            "surface-container-highest": "#d5e7d5",
+            "primary-fixed": "#adf2bb",
+            "outline": "#707970",
+            "primary-container": "#1b5e34",
+            "on-surface": "#101f13",
+            "on-secondary-container": "#007147",
+            "on-secondary-fixed": "#002111",
+            "outline-variant": "#c0c9be",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005232",
+            "tertiary-container": "#7f4300",
+            "surface-container": "#e0f3e0",
+            "secondary-fixed-dim": "#73daa3",
+            "surface-tint": "#296b3f",
+            "error": "#ba1a1a",
+            "surface-container-low": "#e6f9e6",
+            "background": "#ecfeeb",
+            "inverse-surface": "#253427",
+            "inverse-on-surface": "#e3f6e3",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d5e7d5",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#92d6a1",
+            "on-tertiary-container": "#ffb77d",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#cddfcc",
+            "surface": "#ecfeeb",
+            "inverse-primary": "#92d6a1",
+            "on-tertiary-fixed": "#2f1500",
+            "surface-container-high": "#dbedda",
+            "on-background": "#101f13",
+            "on-primary-fixed": "#00210c",
+            "tertiary": "#5d3000",
+            "on-primary-fixed-variant": "#095229",
+            "tertiary-fixed": "#ffdcc3",
+            "secondary-fixed": "#8ff7bd",
+            "on-surface-variant": "#404941",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-primary": "#ffffff",
+            "secondary-container": "#8df4ba"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "3rem",
+            "space-sm": "0.75rem",
+            "margin-mobile": "1.25rem",
+            "space-xs": "0.5rem",
+            "space-lg": "2rem",
+            "margin": "2rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-xl": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-xl-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "label-md": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-xl": ["38px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-xl": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "700" }],
+            "label-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "headline-sm": ["19px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(27, 42, 30, 0.08), 0 2px 6px -1px rgba(27, 42, 30, 0.04);
+    }
+    .eva-halo {
+      box-shadow: 0 0 0 6px rgba(115, 218, 163, 0.35), 0 10px 25px -5px rgba(27, 94, 52, 0.25);
+    }
+    .eva-halo-active {
+      animation: pulse-halo 1.6s infinite ease-in-out;
+    }
+    @keyframes pulse-halo {
+      0%, 100% {
+        box-shadow: 0 0 0 6px rgba(115, 218, 163, 0.4), 0 10px 25px -5px rgba(27, 94, 52, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(115, 218, 163, 0.2), 0 12px 30px -5px rgba(27, 94, 52, 0.4);
+      }
+    }
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex flex-col bg-white">
+  <!-- TopNavBar -->
+  <header class="w-full border-b border-outline-variant/60 bg-[#1b5e34]">
+    <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl border border-outline-variant flex items-center justify-center bg-surface-container-lowest/15 text-white">
+          <span class="material-symbols-outlined text-2xl">storefront</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-headline-md font-headline-md font-bold tracking-tight text-white">Kerna</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <button type="button" class="px-4 py-2 rounded-full font-label-md text-label-md font-bold inline-flex items-center gap-2 transition-colors active:scale-95 cursor-pointer bg-white hover:bg-surface-container-low text-[#1b5e34]">
+          <span>Almacén La Esquina</span>
+          <span class="material-symbols-outlined text-lg">expand_more</span>
+        </button>
+        <span class="font-label-md text-label-md text-white" id="headerDate">Sábado, 5 de diciembre</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-8 py-7 flex flex-col gap-space-lg">
+    <!-- Top Asymmetric 7/5 Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+      <!-- Left Column (7 cols): Voice & Query Card -->
+      <div class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between card-lift">
+        <div class="bg-primary-container text-on-primary px-7 py-5 flex items-center justify-between gap-4">
+          <h1 class="font-headline-lg text-headline-lg text-on-primary">Hola Gisella 👋🏻 ¿en qué trabajamos hoy?</h1>
+          <span class="material-symbols-outlined text-on-primary-container text-3xl shrink-0">record_voice_over</span>
+        </div>
+        <div class="p-7 flex flex-col gap-space-md flex-1 justify-center">
+          <!-- Search / Voice Input Bar -->
+          <div class="relative flex items-center border-2 rounded-full p-2 pl-6 transition-colors bg-white" style="border-color: #1b5e34;">
+            <input class="w-full bg-transparent border-0 focus:ring-0 font-body-lg text-body-lg text-on-surface placeholder:text-on-surface-variant pr-4" id="voiceQueryInput" placeholder="Ej. ¿Me queda arroz? o Llegaron 5 cajas de leche..." type="text">
+            <button id="sendQueryBtn" class="shrink-0 px-5 py-3 mr-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors active:scale-95 cursor-pointer" type="button">Enviar</button>
+            <button aria-label="Activar micrófono" class="shrink-0 w-[68px] h-[68px] rounded-full bg-primary-container text-on-primary flex items-center justify-center eva-halo transition-transform active:scale-95 cursor-pointer" id="micButton" type="button">
+              <span class="material-symbols-outlined text-3xl">mic</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between px-2">
+            <span class="font-label-md text-base font-medium text-primary" id="micStatusText">Presiona el botón verde para hablar con Eva o escribe y pulsa Enviar</span>
+          </div>
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <button class="min-h-[54px] px-6 py-3 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md flex items-center gap-2.5 transition-colors cursor-pointer" onclick="enviarRapido('Llegó el camión y me dejó 5 cajas de leche y 10 kilos de harina')" type="button">
+              <span class="material-symbols-outlined text-primary">mic</span>
+              <span>Dictar llegada</span>
+            </button>
+            <button class="min-h-[54px] px-6 py-3 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md flex items-center gap-2.5 transition-colors cursor-pointer" onclick="enviarRapido('¿Me queda arroz?')" type="button">
+              <span class="material-symbols-outlined text-primary">search</span>
+              <span>Consultar producto</span>
+            </button>
+            <button class="min-h-[54px] px-6 py-3 rounded-full bg-surface-container-low hover:bg-surface-container border border-primary text-primary font-label-md text-label-md flex items-center gap-2.5 transition-colors cursor-pointer" onclick="verTodoInventario()" type="button">
+              <span class="material-symbols-outlined text-primary">inventory_2</span>
+              <span>Ver todo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (5 cols): Eva Response / Human Confirmation Card -->
+      <div class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col justify-between card-lift">
+        <div class="bg-primary-container text-on-primary px-7 py-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-lowest/15 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-primary-container text-2xl">auto_awesome</span>
+            </div>
+            <span class="font-headline-sm text-headline-sm text-on-primary">Eva te responde / Confirmar ingreso</span>
+          </div>
+          <span id="evaStatusBadge" class="px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shrink-0">Pendiente de confirmar</span>
+        </div>
+        <div class="p-7 flex flex-col justify-between flex-1 gap-5 bg-surface-container-lowest">
+          <div class="flex flex-col gap-2">
+            <p class="font-headline-lg text-headline-lg text-on-surface" id="instantAnswerTitle">Entendí: 5 cajas de leche y 10 kilos de harina</p>
+            <p class="font-body-md text-body-md text-on-surface-variant" id="instantAnswerSubtitle">Borrador BORR-1001 listo para confirmar antes de sumar al inventario.</p>
+          </div>
+          <div class="flex">
+            <button id="speakAnswerBtn" class="min-h-[48px] px-5 py-2.5 rounded-full border border-outline-variant hover:bg-surface-container-low text-primary font-label-md text-label-md inline-flex items-center gap-2 transition-colors active:scale-95 cursor-pointer bg-transparent" type="button">
+              <span>🔊 Escuchar respuesta</span>
+            </button>
+          </div>
+          <div id="confirmActionsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button id="confirmDraftBtn" class="min-h-[54px] px-5 py-3 rounded-full font-label-md text-label-md flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer bg-surface-container-low hover:bg-surface-container text-[#1b5e34] border border-[#1b5e34]/20" type="button">
+              <span>✓ Sí, sumar al stock</span>
+            </button>
+            <button id="cancelDraftBtn" class="min-h-[54px] px-5 py-3 rounded-full text-on-error-container font-label-md text-label-md flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer bg-white hover:bg-error-container/20 border border-[#1b5e34]" type="button">
+              <span>✕ Cancelar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Middle Section: Products to Restock + Impact Metrics -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 flex flex-col gap-space-md">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Atención en mostrador: Productos por reponer</h2>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="carouselPrevBtn" aria-label="Producto anterior" class="w-10 h-10 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant text-primary flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+              <span class="material-symbols-outlined text-xl">chevron_left</span>
+            </button>
+            <button id="carouselNextBtn" aria-label="Siguiente producto" class="w-10 h-10 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant text-primary flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+              <span class="material-symbols-outlined text-xl">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="productsCarousel" class="gap-4 flex-1 items-stretch flex overflow-x-auto scroll-smooth pb-1">
+          <!-- Card 1: Leche entera -->
+          <article data-product-id="PROD-003" data-name="Leche entera" data-provider="Soprole" data-unit="cajas" data-critical="true" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col items-center text-center gap-4 card-lift w-full h-full justify-between shrink-0 sm:w-[calc(50%-0.5rem)]">
+            <div class="w-full flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">CRÍTICO</span>
+              <span class="font-label-md text-label-md font-bold text-on-error-container">Quedan 3 cajas</span>
+            </div>
+            <div class="w-24 h-24 rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden flex items-center justify-center shrink-0">
+              <img alt="Leche entera" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWLsxF6D3mmgg3UqLDUpAPpxQIa7Msmza-EppYr-lzYqvgJ2-fGN-H10Ln6Yzaga4yBtC_7XejxqVMm6T238V_LJoRc24IQ0wLOSdE_ncg965cARqE0a5xtNJNDibanbS-gQZ0VSsF-AFbZH6qCH7iwMI63XacbNPPCcC_MskzzX98-kbOmbQ1AtK3iGJQBEHrErG0UQStOOdyXM1XD-ftTT8fpFWrcfWtXCwBI_w">
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Leche entera</h3>
+              <p class="font-body-lg text-body-lg font-medium text-on-surface">Proveedor: Soprole</p>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <button aria-label="Disminuir cantidad de Leche entera" onclick="cambiarCantidad('PROD-003', -1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">remove</span>
+              </button>
+              <span id="qty-PROD-003" class="font-headline-md text-headline-md font-bold text-on-surface tabular-nums min-w-[2.5rem]">32</span>
+              <button aria-label="Aumentar cantidad de Leche entera" onclick="cambiarCantidad('PROD-003', 1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">add</span>
+              </button>
+            </div>
+            <span id="pill-PROD-003" class="inline-flex items-center px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md">Sugerencia: Pedir 32 cajas</span>
+          </article>
+
+          <!-- Card 2: Azúcar granulada -->
+          <article data-product-id="PROD-005" data-name="Azúcar granulada" data-provider="Iansa" data-unit="kilos" data-critical="true" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col items-center text-center gap-4 card-lift w-full h-full justify-between shrink-0 sm:w-[calc(50%-0.5rem)]">
+            <div class="w-full flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">CRÍTICO</span>
+              <span class="font-label-md text-label-md font-bold text-on-error-container">Quedan 2 kilos</span>
+            </div>
+            <div class="w-24 h-24 rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden flex items-center justify-center shrink-0">
+              <img alt="Azúcar granulada" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAX15regYLyVNt1KXzC146Xzy5rz_xF9FFMCVO1wc2xpsdbjtd6pHt5nP6F2gp1yjkZvTLWQqKEUeisbXNhzRd7E3rqWlpGQ6qNFBHTMfP_oPyfELjY_AYTt1K8aylE9zXQMZuQRV2MMsCiSp6jiLUPDB-unMRQsfEHvq6aWOY2_cqjqfHP1TYoxHch0L948RbLoAAZHPqjsBeW5T8xeoN0CVvVbGbVow5zSbaW9E">
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Azúcar granulada</h3>
+              <p class="font-body-lg text-body-lg font-medium text-on-surface">Proveedor: Iansa</p>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <button aria-label="Disminuir cantidad de Azúcar granulada" onclick="cambiarCantidad('PROD-005', -1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">remove</span>
+              </button>
+              <span id="qty-PROD-005" class="font-headline-md text-headline-md font-bold text-on-surface tabular-nums min-w-[2.5rem]">26</span>
+              <button aria-label="Aumentar cantidad de Azúcar granulada" onclick="cambiarCantidad('PROD-005', 1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">add</span>
+              </button>
+            </div>
+            <span id="pill-PROD-005" class="inline-flex items-center px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md">Sugerencia: Pedir 26 kilos</span>
+          </article>
+
+          <!-- Card 3: Arroz blanco (stock al día) -->
+          <article data-product-id="PROD-002" data-name="Arroz blanco" data-provider="Tucapel" data-unit="paquetes" data-critical="false" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col items-center text-center gap-4 card-lift w-full sm:w-[calc(50%-0.5rem)] shrink-0 h-full justify-between">
+            <div class="w-full flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm font-bold">NORMAL</span>
+              <span class="font-label-md text-label-md font-bold text-primary">Quedan 15 paquetes</span>
+            </div>
+            <div class="w-24 h-24 rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-5xl text-primary">rice_bowl</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Arroz blanco</h3>
+              <p class="font-body-lg text-body-lg font-medium text-on-surface">Proveedor: Tucapel</p>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <button aria-label="Disminuir cantidad de Arroz blanco" onclick="cambiarCantidad('PROD-002', -1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">remove</span>
+              </button>
+              <span id="qty-PROD-002" class="font-headline-md text-headline-md font-bold text-on-surface tabular-nums min-w-[2.5rem]">15</span>
+              <button aria-label="Aumentar cantidad de Arroz blanco" onclick="cambiarCantidad('PROD-002', 1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">add</span>
+              </button>
+            </div>
+            <span id="pill-PROD-002" class="inline-flex items-center px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-md text-label-md">Stock al día</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right Column: Tu almacén con Eva -->
+      <div class="lg:col-span-5 flex flex-col gap-space-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Tu almacén con Eva</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+          <div class="bg-[#1b5e34] text-on-primary rounded-xl p-5 flex flex-col justify-between gap-2 card-lift">
+            <div class="flex items-center gap-2 text-on-primary-container">
+              <span class="material-symbols-outlined text-xl">schedule</span>
+              <span class="font-label-md text-label-md text-on-primary">Tiempo ahorrado</span>
+            </div>
+            <p id="metricTimeSaved" class="font-headline-lg text-3xl font-bold text-on-primary tabular-nums">45 min</p>
+            <p class="font-label-sm text-label-sm text-on-primary-container">Esta semana sin anotar a mano</p>
+          </div>
+
+          <div class="bg-[#1b5e34] text-on-primary rounded-xl p-5 flex flex-col justify-between gap-2 card-lift">
+            <div class="flex items-center gap-2 text-on-primary-container">
+              <span class="material-symbols-outlined text-xl">verified_user</span>
+              <span class="font-label-md text-label-md text-on-primary">Quiebres evitados</span>
+            </div>
+            <p id="metricStockoutsAvoided" class="font-headline-lg text-3xl font-bold text-on-primary tabular-nums">3</p>
+            <p class="font-label-sm text-label-sm text-on-primary-container">Alertados antes de agotarse</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 flex flex-col justify-between gap-2 card-lift">
+            <div class="flex items-center gap-2 text-on-error-container">
+              <span class="material-symbols-outlined text-xl">warning</span>
+              <span class="font-label-md text-label-md text-on-surface">Stock crítico hoy</span>
+            </div>
+            <p id="metricCriticalCount" class="font-headline-lg text-3xl font-bold text-on-surface tabular-nums">2</p>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Listos para reponer</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 flex flex-col justify-between gap-2 card-lift">
+            <div class="flex items-center gap-2 text-primary">
+              <span class="material-symbols-outlined text-xl">shopping_bag</span>
+              <span class="font-label-md text-label-md text-on-surface">Ventas registradas hoy</span>
+            </div>
+            <p id="metricSalesToday" class="font-headline-lg text-3xl font-bold text-on-surface tabular-nums">18 unid.</p>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Descontadas automáticamente</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Highlighted Action Bar -->
+    <section class="mt-auto pt-2">
+      <div class="bg-primary-container text-on-primary rounded-xl px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-on-primary-container text-3xl">shopping_basket</span>
+          <span class="font-headline-sm text-headline-sm text-on-primary" id="orderCounterText">2 productos listos para pedir</span>
+        </div>
+        <button class="min-h-[54px] px-7 py-3.5 rounded-full bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors active:scale-95 cursor-pointer flex items-center gap-2" id="openWhatsappModalBtn" type="button">
+          <span>Enviar pedido por WhatsApp →</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Confirmar pedido por WhatsApp -->
+  <div aria-labelledby="whatsappModalTitle" aria-modal="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/50 backdrop-blur-[2px] hidden" id="whatsappModal" role="dialog">
+    <div class="bg-white rounded-2xl border border-outline-variant shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col" id="whatsappModalContent">
+      <!-- Cabecera del modal -->
+      <div class="px-7 py-5 border-b border-outline-variant/60 flex items-center justify-between gap-4 bg-white">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-surface-container-low border border-[#1b5e34]/20 flex items-center justify-center text-[#1b5e34] shrink-0">
+            <span class="material-symbols-outlined text-2xl">check_circle</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface" id="whatsappModalTitle">Confirmar pedido por WhatsApp</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Revisa el detalle antes de enviarlo a tu proveedor</p>
+          </div>
+        </div>
+        <button aria-label="Cerrar modal" class="w-10 h-10 rounded-full hover:bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors cursor-pointer shrink-0" id="closeWhatsappModalIconBtn" type="button">
+          <span class="text-lg font-bold leading-none">✕</span>
+        </button>
+      </div>
+      <!-- Cuerpo en 2 columnas -->
+      <div class="p-7 grid grid-cols-1 md:grid-cols-2 gap-6 bg-white">
+        <!-- Columna izquierda: Resumen del pedido -->
+        <div class="flex flex-col justify-between gap-4 bg-surface-container-low/50 rounded-xl border border-outline-variant p-5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Resumen del pedido</h4>
+              <span id="modalCriticalBadge" class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">2 productos críticos</span>
+            </div>
+            <div id="modalOrderItems" class="flex flex-col gap-3">
+              <div class="bg-white rounded-xl border border-outline-variant p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-label-lg text-label-lg font-bold text-on-surface">Leche entera</p>
+                  <p class="font-body-md text-body-md text-on-surface-variant">Proveedor: Soprole</p>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#1b5e34] text-white font-label-md text-label-md shrink-0">32 cajas</span>
+              </div>
+              <div class="bg-white rounded-xl border border-outline-variant p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-label-lg text-label-lg font-bold text-on-surface">Azúcar granulada</p>
+                  <p class="font-body-md text-body-md text-on-surface-variant">Proveedor: Iansa</p>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#1b5e34] text-white font-label-md text-label-md shrink-0">26 kilos</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 pt-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[#1b5e34] text-xl shrink-0">info</span>
+            <p class="font-label-md text-label-md text-on-surface-variant">Estos productos se marcarán como pedidos en tu inventario</p>
+          </div>
+        </div>
+        <!-- Columna derecha: Vista previa del mensaje para WhatsApp -->
+        <div class="flex flex-col justify-between gap-4 bg-white rounded-xl border border-outline-variant p-5">
+          <div class="flex flex-col gap-3.5">
+            <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Vista previa del mensaje para WhatsApp</h4>
+            <div class="bg-surface-container-low/60 rounded-lg border border-outline-variant px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="font-label-md text-label-md text-on-surface-variant">Destinatario:</span>
+              <span class="font-label-md text-label-md font-bold text-on-surface">Distribuidora Central (+56 9 8765 4321)</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label-sm text-label-sm text-on-surface-variant" for="whatsappMessagePreview">Mensaje listo para enviar:</label>
+              <textarea class="w-full rounded-xl border border-outline-variant bg-surface-container-low/30 p-3.5 font-body-md text-body-md text-on-surface focus:border-[#1b5e34] focus:ring-0 resize-none" id="whatsappMessagePreview" readonly rows="4">Estimado proveedor Distribuidora Central, Almacén La Esquina solicita: 32 cajas de Leche entera y 26 kilos de Azúcar granulada. Saludos cordiales.</textarea>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button class="px-4 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-[#1b5e34] font-label-md text-label-md flex items-center gap-2 transition-colors active:scale-95 cursor-pointer" id="copyWhatsappMsgBtn" type="button">
+              <span class="material-symbols-outlined text-lg">content_copy</span>
+              <span id="copyWhatsappMsgText">Copiar mensaje</span>
+            </button>
+            <button class="px-4 py-2.5 rounded-full bg-white hover:bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors active:scale-95 cursor-pointer" id="editWhatsappMsgBtn" type="button">
+              <span class="material-symbols-outlined text-lg">edit</span>
+              <span id="editWhatsappMsgText">Editar mensaje</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Pie del modal -->
+      <div class="px-7 py-5 border-t border-outline-variant/60 bg-white flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button class="w-full sm:w-auto min-h-[50px] px-6 py-3 rounded-full bg-white border border-[#1b5e34] text-on-error-container font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-error-container/20 transition-colors active:scale-95 cursor-pointer" id="cancelWhatsappModalBtn" type="button">
+          <span>✕ Cancelar</span>
+        </button>
+        <button class="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#1b5e34] hover:bg-primary text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer" id="confirmWhatsappBtn" type="button">
+          <span>Confirmar y abrir WhatsApp →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const micButton = document.getElementById('micButton');
+    const micStatusText = document.getElementById('micStatusText');
+    const voiceQueryInput = document.getElementById('voiceQueryInput');
+    const sendQueryBtn = document.getElementById('sendQueryBtn');
+    const instantAnswerTitle = document.getElementById('instantAnswerTitle');
+    const instantAnswerSubtitle = document.getElementById('instantAnswerSubtitle');
+    const evaStatusBadge = document.getElementById('evaStatusBadge');
+    const confirmActionsRow = document.getElementById('confirmActionsRow');
+    const confirmDraftBtn = document.getElementById('confirmDraftBtn');
+    const cancelDraftBtn = document.getElementById('cancelDraftBtn');
+    const speakAnswerBtn = document.getElementById('speakAnswerBtn');
+    const productsCarousel = document.getElementById('productsCarousel');
+    const metricTimeSaved = document.getElementById('metricTimeSaved');
+    const metricCriticalCount = document.getElementById('metricCriticalCount');
+    const orderCounterText = document.getElementById('orderCounterText');
+
+    let isListening = false;
+    let currentBorradorId = 'BORR-1001';
+    let minutosAhorrados = 45;
+    let recognition = null;
+
+    const cantidadesPedido = {
+      'PROD-003': { nombre: 'Leche entera', proveedor: 'Soprole', unidad: 'cajas', cantidad: 32, critico: true },
+      'PROD-005': { nombre: 'Azúcar granulada', proveedor: 'Iansa', unidad: 'kilos', cantidad: 26, critico: true },
+      'PROD-002': { nombre: 'Arroz blanco', proveedor: 'Tucapel', unidad: 'paquetes', cantidad: 15, critico: false }
+    };
+
+    function actualizarPanelEva(titulo, subtitulo, etiqueta, mostrarConfirmacion) {
+      instantAnswerTitle.textContent = titulo;
+      instantAnswerSubtitle.textContent = subtitulo;
+      evaStatusBadge.textContent = etiqueta;
+      confirmActionsRow.classList.toggle('hidden', !mostrarConfirmacion);
+    }
+
+    function esDictadoLlegada(texto) {
+      const t = texto.toLowerCase();
+      return /(\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|quince|veinte)\s+(cajas?|kilos?|kilogramos?|kg\.?|gramos?|gr\.?|bolsas?|paquetes?|packs?|botellas?|litros?|lts?\.?|unidades?|unid\.?|latas?|tarros?|bidones?)/.test(t) ||
+        t.includes('lleg') || t.includes('camión') || t.includes('camion') ||
+        t.includes('dejó') || t.includes('dejo') || t.includes('ignora');
+    }
+
+    async function procesarEntradaUsuario() {
+      const texto = voiceQueryInput.value.trim();
+      if (texto.length < 3) {
+        actualizarPanelEva(
+          'Escribe o dicta al menos 3 letras para ayudarte.',
+          'Ejemplo: "¿Me queda arroz?" o "Llegaron 5 cajas de leche".',
+          'Falta texto',
+          false
+        );
+        return;
+      }
+
+      actualizarPanelEva('Eva está revisando el inventario...', 'Un momento por favor.', 'Consultando', false);
+
+      try {
+        if (esDictadoLlegada(texto)) {
+          const r = await fetch('/api/entrada', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ texto })
+          });
+          const datos = await r.json();
+          if (!r.ok) {
+            actualizarPanelEva(datos.mensaje || 'No se pudo procesar el texto.', 'Revisa lo escrito e intenta de nuevo.', 'Error', false);
+            return;
+          }
+          if (datos.requiere_confirmacion && datos.productos && datos.productos.length > 0) {
+            currentBorradorId = datos.borrador_id;
+            const lista = datos.productos.map(p => `${p.cantidad} ${p.unidad} de ${p.producto}`).join(' y ');
+            actualizarPanelEva(
+              `Entendí: ${lista}`,
+              `Borrador ${datos.borrador_id}: confirma para sumar al inventario.`,
+              'Pendiente de confirmar',
+              true
+            );
+          } else {
+            currentBorradorId = null;
+            actualizarPanelEva(datos.mensaje || 'Sin productos detectados.', 'No se realizaron cambios en el stock.', 'Aviso', false);
+          }
+        } else {
+          const r = await fetch('/api/consultar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pregunta: texto })
+          });
+          const datos = await r.json();
+          if (!r.ok) {
+            actualizarPanelEva(datos.mensaje || 'No se pudo realizar la consulta.', 'Revisa la pregunta e intenta nuevamente.', 'Error', false);
+            return;
+          }
+          currentBorradorId = null;
+          actualizarPanelEva(
+            datos.respuesta,
+            datos.disponible ? 'Consulta respondida desde tu inventario.' : 'Producto no encontrado en el registro.',
+            datos.disponible ? 'Disponible' : 'Sin stock',
+            false
+          );
+        }
+      } catch (err) {
+        actualizarPanelEva('No se pudo conectar con el servicio.', 'Verifica que ambos contenedores Docker estén activos.', 'Sin conexión', false);
+      }
+    }
+
+    function enviarRapido(texto) {
+      voiceQueryInput.value = texto;
+      procesarEntradaUsuario();
+    }
+
+    async function verTodoInventario() {
+      voiceQueryInput.value = 'Ver productos con alerta de stock';
+      actualizarPanelEva('Revisando estado general del almacén...', 'Consultando alertas activas.', 'Consultando', false);
+      try {
+        const r = await fetch('/api/alertas');
+        const datos = await r.json();
+        if (datos.alertas) {
+          const resumen = datos.alertas.map(a => `${a.nombre} (${a.stock_actual})`).join(', ');
+          actualizarPanelEva(
+            `Tienes ${datos.total_criticos} productos críticos por reponer`,
+            `Críticos ahora: ${resumen}. Arroz blanco, aceite y harina están con stock normal.`,
+            'Resumen activo',
+            false
+          );
+          metricCriticalCount.textContent = String(datos.total_criticos);
+        }
+      } catch (err) {
+        actualizarPanelEva('No se pudo cargar el inventario.', 'Revisa la conexión con la API.', 'Sin conexión', false);
+      }
+    }
+
+    async function resolverBorrador(aprobar) {
+      if (!currentBorradorId) return;
+      try {
+        const r = await fetch('/api/confirmar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ borrador_id: currentBorradorId, aprobar })
+        });
+        const datos = await r.json();
+        if (!r.ok) {
+          actualizarPanelEva(datos.mensaje || 'No se pudo confirmar el borrador.', 'Intenta dictar nuevamente.', 'Error', false);
+          return;
+        }
+        if (aprobar) {
+          minutosAhorrados += 5;
+          metricTimeSaved.textContent = `${minutosAhorrados} min`;
+        }
+        actualizarPanelEva(
+          datos.mensaje,
+          `Borrador ${datos.borrador_id} marcado como ${datos.estado}.`,
+          aprobar ? 'Confirmado ✓' : 'Cancelado',
+          false
+        );
+        currentBorradorId = null;
+      } catch (err) {
+        actualizarPanelEva('Error al confirmar el ingreso.', 'Verifica la conexión con la API.', 'Error', false);
+      }
+    }
+
+    sendQueryBtn.addEventListener('click', procesarEntradaUsuario);
+    voiceQueryInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') procesarEntradaUsuario();
+    });
+    confirmDraftBtn.addEventListener('click', () => resolverBorrador(true));
+    cancelDraftBtn.addEventListener('click', () => resolverBorrador(false));
+
+    // Lectura en voz alta (inclusión adultos mayores)
+    speakAnswerBtn.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        micStatusText.textContent = 'Tu navegador no tiene lectura de voz habilitada.';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const voz = new SpeechSynthesisUtterance(instantAnswerTitle.textContent);
+      voz.lang = 'es-CL';
+      voz.rate = 0.92;
+      window.speechSynthesis.speak(voz);
+    });
+
+    // Micrófono con Web Speech API si está disponible
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    micButton.addEventListener('click', () => {
+      if (SpeechRec) {
+        if (!isListening) {
+          recognition = new SpeechRec();
+          recognition.lang = 'es-CL';
+          recognition.interimResults = false;
+          recognition.onstart = () => {
+            isListening = true;
+            micButton.classList.add('eva-halo-active');
+            micStatusText.textContent = 'Eva te está escuchando... habla claro y pausado.';
+          };
+          recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            voiceQueryInput.value = transcript;
+            procesarEntradaUsuario();
+          };
+          recognition.onend = () => {
+            isListening = false;
+            micButton.classList.remove('eva-halo-active');
+            micStatusText.textContent = 'Presiona el botón verde para hablar con Eva o escribe y pulsa Enviar';
+          };
+          recognition.onerror = () => {
+            isListening = false;
+            micButton.classList.remove('eva-halo-active');
+            micStatusText.textContent = 'No se detectó voz. Puedes escribir tu consulta y pulsar Enviar.';
+          };
+          recognition.start();
+        } else if (recognition) {
+          recognition.stop();
+        }
+      } else {
+        isListening = !isListening;
+        micButton.classList.toggle('eva-halo-active', isListening);
+        micStatusText.textContent = isListening
+          ? 'Modo dictado simulado activo. Escribe tu frase y pulsa Enviar.'
+          : 'Presiona el botón verde para hablar con Eva o escribe y pulsa Enviar';
+      }
+    });
+
+    // Carrusel horizontal
+    document.getElementById('carouselPrevBtn').addEventListener('click', () => {
+      productsCarousel.scrollBy({ left: -320, behavior: 'smooth' });
+    });
+    document.getElementById('carouselNextBtn').addEventListener('click', () => {
+      productsCarousel.scrollBy({ left: 320, behavior: 'smooth' });
+    });
+
+    // Ajustar cantidades sugeridas
+    function cambiarCantidad(prodId, delta) {
+      const item = cantidadesPedido[prodId];
+      if (!item) return;
+      item.cantidad = Math.max(1, item.cantidad + delta);
+      document.getElementById(`qty-${prodId}`).textContent = String(item.cantidad);
+      const pill = document.getElementById(`pill-${prodId}`);
+      if (item.critico) {
+        pill.textContent = `Sugerencia: Pedir ${item.cantidad} ${item.unidad}`;
+      }
+      actualizarResumenModal();
+    }
+
+    function construirMensajePersonalizado() {
+      const criticos = Object.values(cantidadesPedido).filter(p => p.critico);
+      const partes = criticos.map(p => `${p.cantidad} ${p.unidad} de ${p.nombre}`);
+      return `Estimado proveedor Distribuidora Central, Almacén La Esquina solicita el siguiente pedido de reposición: ${partes.join(' y ')}. Saludos cordiales.`;
+    }
+
+    function actualizarResumenModal() {
+      const criticos = Object.values(cantidadesPedido).filter(p => p.critico);
+      document.getElementById('modalCriticalBadge').textContent = `${criticos.length} productos críticos`;
+      orderCounterText.textContent = `${criticos.length} productos listos para pedir`;
+      metricCriticalCount.textContent = String(criticos.length);
+
+      const contenedor = document.getElementById('modalOrderItems');
+      contenedor.innerHTML = criticos.map(p => `
+        <div class="bg-white rounded-xl border border-outline-variant p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-label-lg text-label-lg font-bold text-on-surface">${p.nombre}</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Proveedor: ${p.proveedor}</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#1b5e34] text-white font-label-md text-label-md shrink-0">${p.cantidad} ${p.unidad}</span>
+        </div>
+      `).join('');
+
+      whatsappMessagePreview.value = construirMensajePersonalizado();
+    }
+
+    // Modal Confirmar pedido por WhatsApp
+    const whatsappModal = document.getElementById('whatsappModal');
+    const openWhatsappModalBtn = document.getElementById('openWhatsappModalBtn');
+    const closeWhatsappModalIconBtn = document.getElementById('closeWhatsappModalIconBtn');
+    const cancelWhatsappModalBtn = document.getElementById('cancelWhatsappModalBtn');
+    const confirmWhatsappBtn = document.getElementById('confirmWhatsappBtn');
+    const copyWhatsappMsgBtn = document.getElementById('copyWhatsappMsgBtn');
+    const copyWhatsappMsgText = document.getElementById('copyWhatsappMsgText');
+    const editWhatsappMsgBtn = document.getElementById('editWhatsappMsgBtn');
+    const editWhatsappMsgText = document.getElementById('editWhatsappMsgText');
+    const whatsappMessagePreview = document.getElementById('whatsappMessagePreview');
+
+    async function openWhatsappModal() {
+      actualizarResumenModal();
+      try {
+        const r = await fetch('/api/orden', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            almacen: 'Almacén La Esquina',
+            proveedor: 'Distribuidora Central'
+          })
+        });
+        if (r.ok) {
+          const datos = await r.json();
+          // Si las cantidades no fueron editadas manualmente, usa el borrador oficial del backend
+          if (cantidadesPedido['PROD-003'].cantidad === 32 && cantidadesPedido['PROD-005'].cantidad === 26) {
+            whatsappMessagePreview.value = datos.mensaje_whatsapp;
+          }
+        }
+      } catch (_) {}
+      whatsappModal.classList.remove('hidden');
+      whatsappModal.classList.add('flex');
+    }
+
+    function closeWhatsappModal() {
+      whatsappModal.classList.add('hidden');
+      whatsappModal.classList.remove('flex');
+    }
+
+    openWhatsappModalBtn.addEventListener('click', openWhatsappModal);
+    closeWhatsappModalIconBtn.addEventListener('click', closeWhatsappModal);
+    cancelWhatsappModalBtn.addEventListener('click', closeWhatsappModal);
+
+    whatsappModal.addEventListener('click', (event) => {
+      if (event.target === whatsappModal) closeWhatsappModal();
+    });
+
+    copyWhatsappMsgBtn.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(whatsappMessagePreview.value);
+      }
+      copyWhatsappMsgText.textContent = '¡Mensaje copiado!';
+      setTimeout(() => {
+        copyWhatsappMsgText.textContent = 'Copiar mensaje';
+      }, 2000);
+    });
+
+    editWhatsappMsgBtn.addEventListener('click', () => {
+      const isReadOnly = whatsappMessagePreview.hasAttribute('readonly');
+      if (isReadOnly) {
+        whatsappMessagePreview.removeAttribute('readonly');
+        whatsappMessagePreview.classList.remove('bg-surface-container-low/30');
+        whatsappMessagePreview.classList.add('bg-white', 'border-[#1b5e34]');
+        whatsappMessagePreview.focus();
+        editWhatsappMsgText.textContent = 'Guardar mensaje';
+      } else {
+        whatsappMessagePreview.setAttribute('readonly', 'true');
+        whatsappMessagePreview.classList.add('bg-surface-container-low/30');
+        whatsappMessagePreview.classList.remove('bg-white', 'border-[#1b5e34]');
+        editWhatsappMsgText.textContent = 'Editar mensaje';
+      }
+    });
+
+    confirmWhatsappBtn.addEventListener('click', () => {
+      const encodedMsg = encodeURIComponent(whatsappMessagePreview.value);
+      window.open(`https://wa.me/56987654321?text=${encodedMsg}`, '_blank');
+      closeWhatsappModal();
+    });
+
+    // Sincronizar alertas reales desde la API al abrir la página
+    (async function sincronizarAlertasIniciales() {
+      try {
+        const r = await fetch('/api/alertas');
+        if (!r.ok) return;
+        const datos = await r.json();
+        if (typeof datos.total_criticos === 'number') {
+          metricCriticalCount.textContent = String(datos.total_criticos);
+          orderCounterText.textContent = `${datos.total_criticos} productos listos para pedir`;
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
